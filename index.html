@@ -17,7 +17,7 @@
     <style>
         /* CSS Custom Properties */
         :root {
-            /* Colors */
+            /* Colors - Light Theme */
             --primary-navy: #0A0E27;
             --secondary-blue: #00D4FF;
             --accent-coral: #FF6B47;
@@ -56,6 +56,20 @@
             --font-mono: 'JetBrains Mono', 'Courier New', monospace;
         }
         
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary-navy: #F5F7FA;
+            --text-dark: #F5F7FA;
+            --text-gray: #94A3B8;
+            --text-light: #64748B;
+            --neutral-white: #0F172A;
+            --neutral-light: #1E293B;
+            --border-light: #334155;
+            --shadow-light: rgba(0, 0, 0, 0.3);
+            --shadow-medium: rgba(0, 0, 0, 0.4);
+            --shadow-heavy: rgba(0, 0, 0, 0.5);
+        }
+        
         /* Reset & Base Styles */
         * {
             margin: 0;
@@ -73,12 +87,59 @@
             color: var(--text-dark);
             background: var(--neutral-white);
             overflow-x: hidden;
+            transition: all var(--transition-medium);
+        }
+        
+        body.using-keyboard *:focus {
+            outline: 3px solid var(--secondary-blue);
+            outline-offset: 2px;
         }
         
         .container {
             max-width: var(--container-max);
             margin: 0 auto;
             padding: 0 24px;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--neutral-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--border-light);
+            border-top: 3px solid var(--secondary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .loading-text {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
         
         /* Typography */
@@ -123,6 +184,32 @@
             font-weight: 800;
         }
         
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--neutral-white);
+            border: 2px solid var(--border-light);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 1000;
+            transition: all var(--transition-medium);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .theme-toggle:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: var(--shadow-heavy);
+        }
+        
         /* Navigation */
         .nav {
             position: fixed;
@@ -133,6 +220,10 @@
             border-bottom: 1px solid var(--border-light);
             z-index: 1000;
             transition: var(--transition-medium);
+        }
+        
+        [data-theme="dark"] .nav {
+            background: rgba(15, 23, 42, 0.95);
         }
         
         .nav.scrolled {
@@ -212,6 +303,57 @@
             transition: var(--transition-fast);
         }
         
+        /* Particles Background */
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--secondary-blue);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float-particles 6s ease-in-out infinite;
+        }
+        
+        .particle:nth-child(2n) {
+            background: var(--accent-coral);
+            animation-duration: 8s;
+            animation-delay: -2s;
+        }
+        
+        .particle:nth-child(3n) {
+            animation-duration: 10s;
+            animation-delay: -4s;
+        }
+        
+        @keyframes float-particles {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+                opacity: 0.6;
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-40px) translateX(-5px);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translateY(-20px) translateX(15px);
+                opacity: 0.8;
+            }
+        }
+        
         /* Hero Section */
         .hero {
             min-height: 100vh;
@@ -274,6 +416,18 @@
             animation: slideUp 0.8s ease-out 0.4s both;
         }
         
+        /* Typewriter Effect */
+        .typewriter {
+            display: inline;
+            border-right: 3px solid var(--secondary-blue);
+            animation: blink 1s step-end infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: var(--secondary-blue); }
+        }
+        
         /* Buttons */
         .btn {
             display: inline-flex;
@@ -329,6 +483,12 @@
         
         .section-header h2 {
             margin-bottom: 16px;
+        }
+        
+        /* Parallax */
+        .parallax-section {
+            transform: translateY(0);
+            transition: transform 0.1s ease-out;
         }
         
         /* Cards */
@@ -420,7 +580,7 @@
             font-size: 4rem;
         }
         
-        /* Skills Section */
+        /* Skills Section with Progress Bars */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -446,6 +606,60 @@
             font-size: 1.2rem;
         }
         
+        .skill-item {
+            margin-bottom: 16px;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .skill-percentage {
+            font-weight: 500;
+            color: var(--secondary-blue);
+            font-family: var(--font-mono);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--border-light);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 2s ease-out;
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s ease-in-out;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
         .skill-list {
             display: flex;
             flex-wrap: wrap;
@@ -468,9 +682,10 @@
             transform: scale(1.05);
         }
         
-        /* Projects Section */
+        /* Projects Section with Modal */
         .project-card {
             position: relative;
+            cursor: pointer;
         }
         
         .project-header {
@@ -522,7 +737,56 @@
             font-family: var(--font-mono);
         }
         
-        /* Experience Section */
+        /* Project Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-medium);
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--neutral-white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform var(--transition-medium);
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+        
+        /* Interactive Timeline */
         .timeline {
             position: relative;
             padding-left: 32px;
@@ -546,6 +810,13 @@
             border-radius: var(--radius-md);
             box-shadow: var(--shadow-light);
             border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: all var(--transition-medium);
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-heavy);
         }
         
         .timeline-item::before {
@@ -558,6 +829,11 @@
             background: var(--gradient-primary);
             border-radius: 50%;
             border: 3px solid var(--neutral-white);
+            transition: all var(--transition-medium);
+        }
+        
+        .timeline-item:hover::before {
+            transform: scale(1.3);
         }
         
         .timeline-header {
@@ -581,7 +857,204 @@
             font-weight: 600;
         }
         
-        /* Contact Section */
+        .timeline-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .timeline-item.expanded .timeline-details {
+            max-height: 200px;
+        }
+        
+        /* Achievements Section */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        
+        .achievement-badge {
+            background: var(--neutral-white);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: all var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-badge:hover {
+            border-color: var(--secondary-blue);
+            transform: translateY(-5px);
+        }
+        
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .achievement-title {
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 8px;
+        }
+        
+        .achievement-description {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        
+        .blog-card {
+            background: var(--neutral-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all var(--transition-medium);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .blog-image {
+            height: 200px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .blog-content {
+            padding: 24px;
+        }
+        
+        .blog-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .blog-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-navy);
+        }
+        
+        .blog-excerpt {
+            color: var(--text-gray);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* Testimonials Carousel */
+        .testimonials-carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .testimonials-container {
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+        }
+        
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .testimonial-card {
+            min-width: 100%;
+            background: var(--neutral-white);
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .testimonial-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .author-info h4 {
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin-bottom: 4px;
+        }
+        
+        .author-title {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border-light);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .carousel-dot.active {
+            background: var(--secondary-blue);
+            transform: scale(1.2);
+        }
+        
+        /* Contact Form with Validation */
         .contact {
             background: var(--neutral-light);
         }
@@ -629,6 +1102,7 @@
         
         .form-group {
             margin-bottom: 24px;
+            position: relative;
         }
         
         .form-group label {
@@ -656,9 +1130,129 @@
             border-color: var(--secondary-blue);
         }
         
+        .form-group input.valid {
+            border-color: #10B981;
+        }
+        
+        .form-group input.invalid {
+            border-color: #EF4444;
+        }
+        
         .form-group textarea {
             min-height: 120px;
             resize: vertical;
+        }
+        
+        .form-error {
+            color: #EF4444;
+            font-size: 0.875rem;
+            margin-top: 4px;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        
+        .form-error.visible {
+            opacity: 1;
+        }
+        
+        /* Live Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-medium);
+            transition: all var(--transition-medium);
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .chat-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 300px;
+            height: 400px;
+            background: var(--neutral-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-heavy);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all var(--transition-medium);
+        }
+        
+        .chat-window.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .chat-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 16px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+        
+        .chat-messages {
+            height: 280px;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        
+        .chat-message {
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-message.bot {
+            align-items: flex-start;
+        }
+        
+        .chat-message.user {
+            align-items: flex-end;
+        }
+        
+        .message-bubble {
+            background: var(--neutral-light);
+            padding: 8px 12px;
+            border-radius: 12px;
+            max-width: 80%;
+            font-size: 0.9rem;
+        }
+        
+        .chat-message.user .message-bubble {
+            background: var(--secondary-blue);
+            color: white;
+        }
+        
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .chat-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            font-size: 0.9rem;
         }
         
         /* Footer */
@@ -719,6 +1313,17 @@
             }
         }
         
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
         .animate-on-scroll {
             opacity: 0;
             transform: translateY(30px);
@@ -742,8 +1347,59 @@
             transition: width 0.1s ease-out;
         }
         
+        /* Print Styles */
+        @media print {
+            .nav,
+            .scroll-progress,
+            .theme-toggle,
+            .chat-widget,
+            .loading-screen,
+            .particles-container {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .hero {
+                page-break-after: always;
+                min-height: auto;
+                padding: 2cm 0;
+            }
+            
+            section {
+                padding: 1cm 0;
+                page-break-inside: avoid;
+            }
+            
+            .card {
+                border: 1px solid #ccc;
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            
+            a {
+                text-decoration: underline;
+            }
+            
+            .btn {
+                border: 1px solid #000;
+                background: transparent;
+                color: black;
+            }
+        }
+        
         /* Responsive Design */
         @media (max-width: 768px) {
+            .theme-toggle {
+                top: 80px;
+                right: 20px;
+            }
+            
             .nav-links {
                 display: none;
             }
@@ -785,9 +1441,23 @@
             .cta-buttons {
                 justify-content: center;
             }
+            
+            .testimonials-carousel {
+                margin: 0 20px;
+            }
+            
+            .modal-content {
+                margin: 20px;
+                padding: 24px;
+            }
+            
+            .chat-window {
+                width: 280px;
+                height: 350px;
+            }
         }
         
-        /* Reduced Motion */
+        /* Accessibility */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -796,33 +1466,46 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
+            
+            .particle {
+                animation: none !important;
+            }
         }
         
-        /* Dark Mode Support */
-        @media (prefers-color-scheme: dark) {
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
             :root {
-                --primary-navy: #F5F7FA;
-                --text-dark: #F5F7FA;
-                --text-gray: #94A3B8;
-                --neutral-white: #0F172A;
-                --neutral-light: #1E293B;
-                --border-light: #334155;
+                --border-light: #000;
                 --shadow-light: rgba(0, 0, 0, 0.3);
-                --shadow-medium: rgba(0, 0, 0, 0.4);
-                --shadow-heavy: rgba(0, 0, 0, 0.5);
+                --shadow-medium: rgba(0, 0, 0, 0.5);
+                --shadow-heavy: rgba(0, 0, 0, 0.7);
             }
-            
-            body {
-                background: var(--neutral-white);
-            }
-            
-            .nav {
-                background: rgba(15, 23, 42, 0.95);
-            }
+        }
+        
+        /* Focus indicators */
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--secondary-blue);
+            outline-offset: 2px;
         }
     </style>
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div>
+            <div class="loader"></div>
+            <div class="loading-text">Loading Portfolio...</div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">
+        <span id="theme-icon">🌙</span>
+    </button>
+
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress" id="scroll-progress"></div>
 
@@ -836,6 +1519,9 @@
                     <li><a href="#skills" class="nav-link">Skills</a></li>
                     <li><a href="#projects" class="nav-link">Projects</a></li>
                     <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                    <li><a href="#blog" class="nav-link">Blog</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
                 <div class="mobile-menu-toggle" id="mobile-menu-toggle">
@@ -848,11 +1534,12 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero" id="home">
+    <section class="hero parallax-section" id="home">
+        <div class="particles-container" id="particles-container"></div>
         <div class="container">
             <div class="hero-content">
                 <div class="hero-badge">Available for opportunities</div>
-                <h1>Hi, I'm <span class="text-gradient">deg</span> — Full Stack Developer & Creative Problem Solver</h1>
+                <h1>Hi, I'm <span class="text-gradient">deg</span> — <span class="typewriter" id="typewriter"></span></h1>
                 <p class="text-large">I craft exceptional digital experiences through clean code, intuitive design, and innovative solutions. Passionate about building products that make a difference.</p>
                 <div class="cta-buttons">
                     <a href="#projects" class="btn btn-primary">View My Work</a>
@@ -863,7 +1550,7 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="animate-on-scroll">
+    <section id="about" class="animate-on-scroll parallax-section">
         <div class="container">
             <div class="about-content">
                 <div class="about-text">
@@ -880,7 +1567,7 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="animate-on-scroll">
+    <section id="skills" class="animate-on-scroll parallax-section">
         <div class="container">
             <div class="section-header">
                 <h2>Skills & Expertise</h2>
@@ -889,57 +1576,122 @@
             <div class="skills-grid">
                 <div class="card skill-category">
                     <h3><span class="icon">🎨</span>Frontend Development</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">Vue.js</span>
-                        <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                        <span class="skill-tag">Sass</span>
-                        <span class="skill-tag">Tailwind CSS</span>
-                        <span class="skill-tag">Next.js</span>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">React</span>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">TypeScript</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Vue.js</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="85"></div>
+                        </div>
                     </div>
                 </div>
                 <div class="card skill-category">
                     <h3><span class="icon">⚙️</span>Backend Development</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Express.js</span>
-                        <span class="skill-tag">Django</span>
-                        <span class="skill-tag">FastAPI</span>
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">Redis</span>
-                        <span class="skill-tag">GraphQL</span>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Node.js</span>
+                            <span class="skill-percentage">92%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="92"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-percentage">88%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">PostgreSQL</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="85"></div>
+                        </div>
                     </div>
                 </div>
                 <div class="card skill-category">
                     <h3><span class="icon">☁️</span>DevOps & Tools</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">AWS</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub Actions</span>
-                        <span class="skill-tag">Vercel</span>
-                        <span class="skill-tag">Netlify</span>
-                        <span class="skill-tag">Linux</span>
-                        <span class="skill-tag">Nginx</span>
-                        <span class="skill-tag">CI/CD</span>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Docker</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">AWS</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">CI/CD</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="85"></div>
+                        </div>
                     </div>
                 </div>
                 <div class="card skill-category">
                     <h3><span class="icon">🎯</span>Design & UX</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Figma</span>
-                        <span class="skill-tag">Adobe XD</span>
-                        <span class="skill-tag">UI/UX Design</span>
-                        <span class="skill-tag">Responsive Design</span>
-                        <span class="skill-tag">Accessibility</span>
-                        <span class="skill-tag">Prototyping</span>
-                        <span class="skill-tag">User Research</span>
-                        <span class="skill-tag">Wireframing</span>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">UI/UX Design</span>
+                            <span class="skill-percentage">88%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Figma</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Accessibility</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-percentage="85"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -947,14 +1699,14 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="animate-on-scroll">
+    <section id="projects" class="animate-on-scroll parallax-section">
         <div class="container">
             <div class="section-header">
                 <h2>Featured Projects</h2>
                 <p>A showcase of my recent work and technical achievements</p>
             </div>
             <div class="grid grid-2">
-                <div class="card project-card">
+                <div class="card project-card" data-project="ecotracker">
                     <div class="project-header">
                         <h3>EcoTracker - Sustainability Dashboard</h3>
                         <div class="project-links">
@@ -971,7 +1723,7 @@
                         <span class="tech-tag">Chart.js</span>
                     </div>
                 </div>
-                <div class="card project-card">
+                <div class="card project-card" data-project="taskflow">
                     <div class="project-header">
                         <h3>TaskFlow - Project Management Tool</h3>
                         <div class="project-links">
@@ -988,7 +1740,7 @@
                         <span class="tech-tag">Redis</span>
                     </div>
                 </div>
-                <div class="card project-card">
+                <div class="card project-card" data-project="financebot">
                     <div class="project-header">
                         <h3>FinanceBot - AI Trading Assistant</h3>
                         <div class="project-links">
@@ -1005,7 +1757,7 @@
                         <span class="tech-tag">MongoDB</span>
                     </div>
                 </div>
-                <div class="card project-card">
+                <div class="card project-card" data-project="devportal">
                     <div class="project-header">
                         <h3>DevPortal - Developer Community</h3>
                         <div class="project-links">
@@ -1027,7 +1779,7 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="animate-on-scroll">
+    <section id="experience" class="animate-on-scroll parallax-section">
         <div class="container">
             <div class="section-header">
                 <h2>Experience</h2>
@@ -1049,6 +1801,15 @@
                         <span class="tech-tag">AWS</span>
                         <span class="tech-tag">Docker</span>
                     </div>
+                    <div class="timeline-details">
+                        <h4>Key Achievements:</h4>
+                        <ul>
+                            <li>Led a team of 8 developers in building scalable web applications</li>
+                            <li>Implemented automated testing that improved code coverage to 95%</li>
+                            <li>Designed and deployed microservices architecture using Docker and Kubernetes</li>
+                            <li>Mentored junior developers and conducted technical interviews</li>
+                        </ul>
+                    </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-header">
@@ -1064,6 +1825,15 @@
                         <span class="tech-tag">TypeScript</span>
                         <span class="tech-tag">Sass</span>
                         <span class="tech-tag">Jest</span>
+                    </div>
+                    <div class="timeline-details">
+                        <h4>Key Achievements:</h4>
+                        <ul>
+                            <li>Built responsive web applications for mobile and desktop</li>
+                            <li>Optimized application performance reducing load times by 45%</li>
+                            <li>Collaborated with design team to improve user experience</li>
+                            <li>Implemented comprehensive testing suite with Jest and Cypress</li>
+                        </ul>
                     </div>
                 </div>
                 <div class="timeline-item">
@@ -1081,6 +1851,147 @@
                         <span class="tech-tag">MySQL</span>
                         <span class="tech-tag">WordPress</span>
                     </div>
+                    <div class="timeline-details">
+                        <h4>Key Achievements:</h4>
+                        <ul>
+                            <li>Delivered 25+ custom websites for various clients</li>
+                            <li>Learned modern web development practices and tools</li>
+                            <li>Worked in agile development environment</li>
+                            <li>Built e-commerce solutions using WooCommerce</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="animate-on-scroll parallax-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Achievements & Certifications</h2>
+                <p>Recognition of expertise and continuous learning</p>
+            </div>
+            <div class="achievements-grid">
+                <div class="achievement-badge">
+                    <span class="achievement-icon">🏆</span>
+                    <h3 class="achievement-title">AWS Certified Developer</h3>
+                    <p class="achievement-description">Professional certification in AWS development and deployment</p>
+                </div>
+                <div class="achievement-badge">
+                    <span class="achievement-icon">🥇</span>
+                    <h3 class="achievement-title">Hackathon Winner</h3>
+                    <p class="achievement-description">First place in Global Tech Innovation Challenge 2023</p>
+                </div>
+                <div class="achievement-badge">
+                    <span class="achievement-icon">🎓</span>
+                    <h3 class="achievement-title">Full Stack Certification</h3>
+                    <p class="achievement-description">Advanced certification in modern web development stack</p>
+                </div>
+                <div class="achievement-badge">
+                    <span class="achievement-icon">⭐</span>
+                    <h3 class="achievement-title">Open Source Contributor</h3>
+                    <p class="achievement-description">Active contributor to 15+ popular open source projects</p>
+                </div>
+                <div class="achievement-badge">
+                    <span class="achievement-icon">🚀</span>
+                    <h3 class="achievement-title">Performance Expert</h3>
+                    <p class="achievement-description">Specialized in web performance optimization and Core Web Vitals</p>
+                </div>
+                <div class="achievement-badge">
+                    <span class="achievement-icon">🎯</span>
+                    <h3 class="achievement-title">UX Design Certified</h3>
+                    <p class="achievement-description">Professional certification in user experience design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="animate-on-scroll parallax-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest Articles</h2>
+                <p>Sharing knowledge and insights about web development</p>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">📝</div>
+                    <div class="blog-content">
+                        <time class="blog-date">December 15, 2024</time>
+                        <h3 class="blog-title">The Future of Web Development: Trends for 2025</h3>
+                        <p class="blog-excerpt">Exploring emerging technologies and frameworks that will shape the web development landscape in the coming year.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">⚡</div>
+                    <div class="blog-content">
+                        <time class="blog-date">November 28, 2024</time>
+                        <h3 class="blog-title">Optimizing React Performance: Advanced Techniques</h3>
+                        <p class="blog-excerpt">Deep dive into React optimization strategies including memoization, code splitting, and performance profiling.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">🎨</div>
+                    <div class="blog-content">
+                        <time class="blog-date">November 10, 2024</time>
+                        <h3 class="blog-title">Building Accessible Web Applications</h3>
+                        <p class="blog-excerpt">A comprehensive guide to web accessibility best practices and implementation strategies for inclusive design.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="animate-on-scroll parallax-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What People Say</h2>
+                <p>Feedback from clients and colleagues</p>
+            </div>
+            <div class="testimonials-carousel">
+                <div class="testimonials-container">
+                    <div class="testimonials-track" id="testimonials-track">
+                        <div class="testimonial-card">
+                            <p class="testimonial-quote">"Working with deg was an absolute pleasure. Their technical expertise and attention to detail resulted in a product that exceeded our expectations. The project was delivered on time and within budget."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">JD</div>
+                                <div class="author-info">
+                                    <h4>John Davis</h4>
+                                    <p class="author-title">CTO, TechStart Inc.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-quote">"deg's ability to translate complex requirements into elegant solutions is remarkable. They consistently deliver high-quality code and have become an invaluable part of our development team."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">SM</div>
+                                <div class="author-info">
+                                    <h4>Sarah Mitchell</h4>
+                                    <p class="author-title">Product Manager, Digital Solutions</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-quote">"I've had the pleasure of working alongside deg on multiple projects. Their problem-solving skills and collaborative approach make them an exceptional developer and team member."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">MR</div>
+                                <div class="author-info">
+                                    <h4>Mike Rodriguez</h4>
+                                    <p class="author-title">Senior Developer, WebCorp</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls" id="carousel-controls">
+                    <span class="carousel-dot active" data-slide="0"></span>
+                    <span class="carousel-dot" data-slide="1"></span>
+                    <span class="carousel-dot" data-slide="2"></span>
                 </div>
             </div>
         </div>
@@ -1119,22 +2030,26 @@
                 </div>
                 <div class="contact-form">
                     <h3>Send a Message</h3>
-                    <form id="contact-form">
+                    <form id="contact-form" novalidate>
                         <div class="form-group">
                             <label for="name">Name</label>
                             <input type="text" id="name" name="name" required>
+                            <div class="form-error" id="name-error">Please enter your name</div>
                         </div>
                         <div class="form-group">
                             <label for="email">Email</label>
                             <input type="email" id="email" name="email" required>
+                            <div class="form-error" id="email-error">Please enter a valid email address</div>
                         </div>
                         <div class="form-group">
                             <label for="subject">Subject</label>
                             <input type="text" id="subject" name="subject" required>
+                            <div class="form-error" id="subject-error">Please enter a subject</div>
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
                             <textarea id="message" name="message" required></textarea>
+                            <div class="form-error" id="message-error">Please enter your message</div>
                         </div>
                         <button type="submit" class="btn btn-primary">Send Message</button>
                     </form>
@@ -1158,197 +2073,769 @@
         </div>
     </footer>
 
-    <script>
-        // Scroll Progress Bar
-        function updateScrollProgress() {
-            const scrollProgress = document.getElementById('scroll-progress');
-            const scrollTop = document.documentElement.scrollTop;
-            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrollPercentage = (scrollTop / scrollHeight) * 100;
-            scrollProgress.style.width = scrollPercentage + '%';
-        }
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-button" id="chat-button" aria-label="Open chat">💬</button>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <h4>Chat with deg</h4>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-message bot">
+                    <div class="message-bubble">Hi! I'm deg. How can I help you today?</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type your message..." />
+            </div>
+        </div>
+    </div>
 
-        // Navigation Scroll Effect
-        function handleNavScroll() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
+    <!-- Project Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div id="modal-body">
+                <!-- Project details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Management
+        class ThemeManager {
+            constructor() {
+                this.theme = localStorage.getItem('theme') || 
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                this.init();
+            }
+
+            init() {
+                this.applyTheme();
+                document.getElementById('theme-toggle').addEventListener('click', () => this.toggleTheme());
+                
+                // Listen for system theme changes
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                    if (!localStorage.getItem('theme')) {
+                        this.theme = e.matches ? 'dark' : 'light';
+                        this.applyTheme();
+                    }
+                });
+            }
+
+            toggleTheme() {
+                this.theme = this.theme === 'light' ? 'dark' : 'light';
+                this.applyTheme();
+                localStorage.setItem('theme', this.theme);
+            }
+
+            applyTheme() {
+                document.documentElement.setAttribute('data-theme', this.theme);
+                const icon = document.getElementById('theme-icon');
+                icon.textContent = this.theme === 'light' ? '🌙' : '☀️';
             }
         }
 
-        // Smooth Scrolling for Navigation Links
-        function initSmoothScroll() {
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const targetId = link.getAttribute('href').substring(1);
-                    const targetSection = document.getElementById(targetId);
-                    if (targetSection) {
-                        targetSection.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            });
-        }
+        // Particles Animation
+        class ParticleSystem {
+            constructor(containerId, particleCount = 20) {
+                this.container = document.getElementById(containerId);
+                this.particleCount = particleCount;
+                this.particles = [];
+                this.init();
+            }
 
-        // Active Navigation Link
-        function updateActiveNavLink() {
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (window.pageYOffset >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href').substring(1) === current) {
-                    link.classList.add('active');
-                }
-            });
-        }
-
-        // Animate on Scroll
-        function animateOnScroll() {
-            const animateElements = document.querySelectorAll('.animate-on-scroll');
-            animateElements.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const elementVisible = 150;
+            init() {
+                if (!this.container) return;
                 
-                if (elementTop < window.innerHeight - elementVisible) {
-                    element.classList.add('animate');
+                for (let i = 0; i < this.particleCount; i++) {
+                    this.createParticle();
                 }
-            });
+            }
+
+            createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random position
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Random animation delay
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                
+                this.container.appendChild(particle);
+                this.particles.push(particle);
+            }
         }
 
-        // Contact Form Handler
-        function initContactForm() {
-            const form = document.getElementById('contact-form');
-            form.addEventListener('submit', (e) => {
+        // Typewriter Effect
+        class Typewriter {
+            constructor(elementId, phrases, speed = 100) {
+                this.element = document.getElementById(elementId);
+                this.phrases = phrases;
+                this.speed = speed;
+                this.currentPhrase = 0;
+                this.currentChar = 0;
+                this.isDeleting = false;
+                this.init();
+            }
+
+            init() {
+                if (!this.element) return;
+                this.type();
+            }
+
+            type() {
+                const current = this.phrases[this.currentPhrase];
+                
+                if (this.isDeleting) {
+                    this.element.textContent = current.substring(0, this.currentChar - 1);
+                    this.currentChar--;
+                } else {
+                    this.element.textContent = current.substring(0, this.currentChar + 1);
+                    this.currentChar++;
+                }
+
+                let typeSpeed = this.speed;
+                if (this.isDeleting) typeSpeed /= 2;
+
+                if (!this.isDeleting && this.currentChar === current.length) {
+                    typeSpeed = 2000;
+                    this.isDeleting = true;
+                } else if (this.isDeleting && this.currentChar === 0) {
+                    this.isDeleting = false;
+                    this.currentPhrase = (this.currentPhrase + 1) % this.phrases.length;
+                }
+
+                setTimeout(() => this.type(), typeSpeed);
+            }
+        }
+
+        // Loading Screen
+        class LoadingScreen {
+            constructor() {
+                this.loadingScreen = document.getElementById('loading-screen');
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('load', () => {
+                    setTimeout(() => {
+                        this.loadingScreen.classList.add('hidden');
+                    }, 1000);
+                });
+            }
+        }
+
+        // Skills Progress Animation
+        class SkillsAnimator {
+            constructor() {
+                this.skillBars = document.querySelectorAll('.progress-fill');
+                this.init();
+            }
+
+            init() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            this.animateSkill(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                this.skillBars.forEach(bar => observer.observe(bar));
+            }
+
+            animateSkill(skillBar) {
+                const percentage = skillBar.getAttribute('data-percentage');
+                setTimeout(() => {
+                    skillBar.style.width = percentage + '%';
+                }, 200);
+            }
+        }
+
+        // Project Modal
+        class ProjectModal {
+            constructor() {
+                this.modal = document.getElementById('project-modal');
+                this.modalBody = document.getElementById('modal-body');
+                this.closeBtn = document.getElementById('modal-close');
+                this.projectCards = document.querySelectorAll('.project-card');
+                this.init();
+            }
+
+            init() {
+                this.projectCards.forEach(card => {
+                    card.addEventListener('click', () => {
+                        const projectId = card.getAttribute('data-project');
+                        this.openModal(projectId);
+                    });
+                });
+
+                this.closeBtn.addEventListener('click', () => this.closeModal());
+                this.modal.addEventListener('click', (e) => {
+                    if (e.target === this.modal) this.closeModal();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') this.closeModal();
+                });
+            }
+
+            openModal(projectId) {
+                const projectData = this.getProjectData(projectId);
+                this.modalBody.innerHTML = this.generateModalContent(projectData);
+                this.modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            closeModal() {
+                this.modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            getProjectData(projectId) {
+                const projects = {
+                    ecotracker: {
+                        title: 'EcoTracker - Sustainability Dashboard',
+                        fullDescription: 'EcoTracker is a comprehensive sustainability platform that empowers users to monitor and reduce their environmental impact. The application features advanced data visualization, personalized recommendations, and community challenges to promote eco-friendly behaviors.',
+                        features: [
+                            'Real-time carbon footprint tracking',
+                            'Interactive data visualizations with Chart.js',
+                            'Gamification with achievement system',
+                            'Community challenges and leaderboards',
+                            'Smart recommendations based on user behavior'
+                        ],
+                        technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Chart.js', 'AWS'],
+                        challenges: 'One of the main challenges was optimizing the real-time data processing for thousands of concurrent users while maintaining accuracy in carbon footprint calculations.',
+                        outcome: 'Successfully launched with 10,000+ active users and 95% positive feedback rating.'
+                    },
+                    taskflow: {
+                        title: 'TaskFlow - Project Management Tool',
+                        fullDescription: 'TaskFlow revolutionizes project management with its intuitive drag-and-drop interface and powerful collaboration features. Built for modern teams who value efficiency and seamless communication.',
+                        features: [
+                            'Drag-and-drop task management',
+                            'Real-time collaboration with WebSocket',
+                            'Advanced analytics and reporting',
+                            'Time tracking and productivity insights',
+                            'Integration with popular third-party tools'
+                        ],
+                        technologies: ['Vue.js', 'Python', 'Django', 'WebSocket', 'Redis', 'Docker'],
+                        challenges: 'Implementing real-time synchronization across multiple users while maintaining data consistency was technically challenging.',
+                        outcome: 'Adopted by 50+ companies with 40% improvement in team productivity metrics.'
+                    },
+                    financebot: {
+                        title: 'FinanceBot - AI Trading Assistant',
+                        fullDescription: 'FinanceBot leverages machine learning algorithms to provide intelligent trading insights and automated investment strategies. The platform analyzes market trends and executes trades based on sophisticated AI models.',
+                        features: [
+                            'AI-powered market analysis',
+                            'Automated trading strategies',
+                            'Risk assessment and portfolio optimization',
+                            'Real-time market data integration',
+                            'Customizable trading algorithms'
+                        ],
+                        technologies: ['Python', 'FastAPI', 'TensorFlow', 'React', 'MongoDB', 'Redis'],
+                        challenges: 'Developing reliable ML models for financial prediction while ensuring regulatory compliance and risk management.',
+                        outcome: 'Achieved 15% better performance than traditional investment strategies in backtesting.'
+                    },
+                    devportal: {
+                        title: 'DevPortal - Developer Community',
+                        fullDescription: 'DevPortal is a vibrant community platform where developers share knowledge, collaborate on projects, and showcase their work. It features advanced code highlighting, real-time messaging, and project collaboration tools.',
+                        features: [
+                            'Code snippet sharing with syntax highlighting',
+                            'Real-time messaging and collaboration',
+                            'Project showcase and portfolio integration',
+                            'Skill-based matching for collaborations',
+                            'Mentorship program integration'
+                        ],
+                        technologies: ['Next.js', 'GraphQL', 'Prisma', 'PostgreSQL', 'AWS', 'Docker'],
+                        challenges: 'Scaling the real-time messaging system to handle thousands of concurrent connections while maintaining low latency.',
+                        outcome: 'Grew to 25,000+ active developers with 500+ successful project collaborations.'
+                    }
+                };
+
+                return projects[projectId] || projects.ecotracker;
+            }
+
+            generateModalContent(project) {
+                return `
+                    <h2>${project.title}</h2>
+                    <p class="project-full-description">${project.fullDescription}</p>
+                    
+                    <h3>Key Features</h3>
+                    <ul class="feature-list">
+                        ${project.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    
+                    <h3>Technologies Used</h3>
+                    <div class="tech-stack">
+                        ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                    </div>
+                    
+                    <h3>Technical Challenges</h3>
+                    <p>${project.challenges}</p>
+                    
+                    <h3>Outcome</h3>
+                    <p><strong>${project.outcome}</strong></p>
+                `;
+            }
+        }
+
+        // Interactive Timeline
+        class InteractiveTimeline {
+            constructor() {
+                this.timelineItems = document.querySelectorAll('.timeline-item');
+                this.init();
+            }
+
+            init() {
+                this.timelineItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        this.toggleItem(item);
+                    });
+                });
+            }
+
+            toggleItem(item) {
+                item.classList.toggle('expanded');
+            }
+        }
+
+        // Testimonials Carousel
+        class TestimonialsCarousel {
+            constructor() {
+                this.track = document.getElementById('testimonials-track');
+                this.dots = document.querySelectorAll('.carousel-dot');
+                this.currentSlide = 0;
+                this.totalSlides = this.dots.length;
+                this.autoPlayInterval = null;
+                this.init();
+            }
+
+            init() {
+                this.dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        this.goToSlide(index);
+                    });
+                });
+
+                this.startAutoPlay();
+            }
+
+            goToSlide(slideIndex) {
+                this.currentSlide = slideIndex;
+                const translateX = -slideIndex * 100;
+                this.track.style.transform = `translateX(${translateX}%)`;
+
+                this.dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === slideIndex);
+                });
+
+                this.resetAutoPlay();
+            }
+
+            nextSlide() {
+                const nextIndex = (this.currentSlide + 1) % this.totalSlides;
+                this.goToSlide(nextIndex);
+            }
+
+            startAutoPlay() {
+                this.autoPlayInterval = setInterval(() => {
+                    this.nextSlide();
+                }, 5000);
+            }
+
+            resetAutoPlay() {
+                clearInterval(this.autoPlayInterval);
+                this.startAutoPlay();
+            }
+        }
+
+        // Form Validation
+        class FormValidator {
+            constructor(formId) {
+                this.form = document.getElementById(formId);
+                this.fields = this.form.querySelectorAll('input, textarea');
+                this.init();
+            }
+
+            init() {
+                this.fields.forEach(field => {
+                    field.addEventListener('blur', () => this.validateField(field));
+                    field.addEventListener('input', () => this.clearError(field));
+                });
+
+                this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+            }
+
+            validateField(field) {
+                const value = field.value.trim();
+                const fieldType = field.type;
+                const fieldName = field.name;
+                let isValid = true;
+                let errorMessage = '';
+
+                if (field.required && !value) {
+                    isValid = false;
+                    errorMessage = `Please enter your ${fieldName}`;
+                } else if (fieldType === 'email' && value) {
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailPattern.test(value)) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid email address';
+                    }
+                }
+
+                this.showFieldStatus(field, isValid, errorMessage);
+                return isValid;
+            }
+
+            showFieldStatus(field, isValid, errorMessage) {
+                const errorElement = document.getElementById(`${field.name}-error`);
+                
+                field.classList.toggle('valid', isValid);
+                field.classList.toggle('invalid', !isValid);
+                
+                if (errorElement) {
+                    errorElement.textContent = errorMessage;
+                    errorElement.classList.toggle('visible', !isValid);
+                }
+            }
+
+            clearError(field) {
+                field.classList.remove('invalid', 'valid');
+                const errorElement = document.getElementById(`${field.name}-error`);
+                if (errorElement) {
+                    errorElement.classList.remove('visible');
+                }
+            }
+
+            handleSubmit(e) {
                 e.preventDefault();
                 
-                // Get form data
-                const formData = new FormData(form);
-                const data = Object.fromEntries(formData);
-                
-                // Simulate form submission
-                const submitButton = form.querySelector('button[type="submit"]');
+                let isFormValid = true;
+                this.fields.forEach(field => {
+                    if (!this.validateField(field)) {
+                        isFormValid = false;
+                    }
+                });
+
+                if (isFormValid) {
+                    this.submitForm();
+                }
+            }
+
+            submitForm() {
+                const submitButton = this.form.querySelector('button[type="submit"]');
                 const originalText = submitButton.textContent;
                 
                 submitButton.textContent = 'Sending...';
                 submitButton.disabled = true;
                 
-                // Simulate API call
+                // Simulate form submission
                 setTimeout(() => {
                     alert('Thank you for your message! I\'ll get back to you soon.');
-                    form.reset();
+                    this.form.reset();
                     submitButton.textContent = originalText;
                     submitButton.disabled = false;
-                }, 1000);
-            });
-        }
-
-        // Mobile Menu Toggle
-        function initMobileMenu() {
-            const mobileToggle = document.getElementById('mobile-menu-toggle');
-            const navLinks = document.querySelector('.nav-links');
-            
-            mobileToggle.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-                mobileToggle.classList.toggle('active');
-            });
-        }
-
-        // Intersection Observer for animations
-        function initIntersectionObserver() {
-            const options = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('animate');
-                    }
-                });
-            }, options);
-
-            document.querySelectorAll('.animate-on-scroll').forEach(el => {
-                observer.observe(el);
-            });
-        }
-
-        // Keyboard Navigation
-        function initKeyboardNavigation() {
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Tab') {
-                    document.body.classList.add('using-keyboard');
-                }
-            });
-
-            document.addEventListener('mousedown', () => {
-                document.body.classList.remove('using-keyboard');
-            });
-        }
-
-        // Initialize all functions
-        function init() {
-            initSmoothScroll();
-            initContactForm();
-            initMobileMenu();
-            initIntersectionObserver();
-            initKeyboardNavigation();
-            
-            // Initial calls
-            updateScrollProgress();
-            handleNavScroll();
-            updateActiveNavLink();
-            animateOnScroll();
-        }
-
-        // Event Listeners
-        window.addEventListener('scroll', () => {
-            updateScrollProgress();
-            handleNavScroll();
-            updateActiveNavLink();
-            animateOnScroll();
-        });
-
-        window.addEventListener('load', () => {
-            updateScrollProgress();
-            animateOnScroll();
-        });
-
-        // Initialize when DOM is loaded
-        document.addEventListener('DOMContentLoaded', init);
-
-        // Performance optimization: Throttle scroll events
-        let ticking = false;
-        function requestTick() {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    updateScrollProgress();
-                    handleNavScroll();
-                    updateActiveNavLink();
-                    animateOnScroll();
-                    ticking = false;
-                });
-                ticking = true;
+                    
+                    // Clear all validation states
+                    this.fields.forEach(field => {
+                        this.clearError(field);
+                    });
+                }, 2000);
             }
         }
 
-        window.addEventListener('scroll', requestTick);
+        // Chat Widget
+        class ChatWidget {
+            constructor() {
+                this.chatButton = document.getElementById('chat-button');
+                this.chatWindow = document.getElementById('chat-window');
+                this.chatInput = document.getElementById('chat-input');
+                this.chatMessages = document.getElementById('chat-messages');
+                this.isOpen = false;
+                this.responses = [
+                    "Thanks for your message! I'm currently working on some exciting projects.",
+                    "I'd love to hear more about your project. Feel free to send me an email!",
+                    "That sounds interesting! Let's discuss it further.",
+                    "I'm available for new opportunities. What did you have in mind?",
+                    "Great question! I specialize in full-stack development with React and Node.js."
+                ];
+                this.init();
+            }
+
+            init() {
+                this.chatButton.addEventListener('click', () => this.toggleChat());
+                this.chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.sendMessage();
+                    }
+                });
+                
+                // Close chat when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (this.isOpen && !this.chatButton.contains(e.target) && !this.chatWindow.contains(e.target)) {
+                        this.closeChat();
+                    }
+                });
+            }
+
+            toggleChat() {
+                if (this.isOpen) {
+                    this.closeChat();
+                } else {
+                    this.openChat();
+                }
+            }
+
+            openChat() {
+                this.chatWindow.classList.add('active');
+                this.isOpen = true;
+                this.chatInput.focus();
+            }
+
+            closeChat() {
+                this.chatWindow.classList.remove('active');
+                this.isOpen = false;
+            }
+
+            sendMessage() {
+                const message = this.chatInput.value.trim();
+                if (!message) return;
+
+                this.addMessage(message, 'user');
+                this.chatInput.value = '';
+
+                // Simulate bot response
+                setTimeout(() => {
+                    const response = this.responses[Math.floor(Math.random() * this.responses.length)];
+                    this.addMessage(response, 'bot');
+                }, 1000);
+            }
+
+            addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chat-message ${sender}`;
+                messageDiv.innerHTML = `<div class="message-bubble">${text}</div>`;
+                
+                this.chatMessages.appendChild(messageDiv);
+                this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+            }
+        }
+
+        // Parallax Effect
+        class ParallaxManager {
+            constructor() {
+                this.parallaxElements = document.querySelectorAll('.parallax-section');
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('scroll', () => this.updateParallax());
+            }
+
+            updateParallax() {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.1;
+
+                this.parallaxElements.forEach((element, index) => {
+                    const yPos = rate * (index + 1) * 0.5;
+                    element.style.transform = `translateY(${yPos}px)`;
+                });
+            }
+        }
+
+        // Main Application Class
+        class Portfolio {
+            constructor() {
+                this.components = [];
+                this.init();
+            }
+
+            init() {
+                // Initialize all components
+                this.components.push(new ThemeManager());
+                this.components.push(new LoadingScreen());
+                this.components.push(new ParticleSystem('particles-container'));
+                this.components.push(new Typewriter('typewriter', [
+                    'Full Stack Developer',
+                    'Creative Problem Solver',
+                    'UI/UX Enthusiast',
+                    'Tech Innovation Lover'
+                ]));
+                this.components.push(new SkillsAnimator());
+                this.components.push(new ProjectModal());
+                this.components.push(new InteractiveTimeline());
+                this.components.push(new TestimonialsCarousel());
+                this.components.push(new FormValidator('contact-form'));
+                this.components.push(new ChatWidget());
+                this.components.push(new ParallaxManager());
+
+                // Initialize existing functionality
+                this.initScrollEffects();
+                this.initSmoothScroll();
+                this.initMobileMenu();
+                this.initIntersectionObserver();
+                this.initKeyboardNavigation();
+                this.initPrintOptimization();
+            }
+
+            // Scroll Progress Bar
+            updateScrollProgress() {
+                const scrollProgress = document.getElementById('scroll-progress');
+                const scrollTop = document.documentElement.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollPercentage = (scrollTop / scrollHeight) * 100;
+                scrollProgress.style.width = scrollPercentage + '%';
+            }
+
+            // Navigation Scroll Effect
+            handleNavScroll() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+
+            // Smooth Scrolling for Navigation Links
+            initSmoothScroll() {
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href').substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Active Navigation Link
+            updateActiveNavLink() {
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.pageYOffset >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // Animate on Scroll
+            animateOnScroll() {
+                const animateElements = document.querySelectorAll('.animate-on-scroll');
+                animateElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('animate');
+                    }
+                });
+            }
+
+            // Mobile Menu Toggle
+            initMobileMenu() {
+                const mobileToggle = document.getElementById('mobile-menu-toggle');
+                const navLinks = document.querySelector('.nav-links');
+                
+                mobileToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    mobileToggle.classList.toggle('active');
+                });
+            }
+
+            // Intersection Observer for animations
+            initIntersectionObserver() {
+                const options = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('animate');
+                        }
+                    });
+                }, options);
+
+                document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+
+            // Keyboard Navigation
+            initKeyboardNavigation() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Tab') {
+                        document.body.classList.add('using-keyboard');
+                    }
+                });
+
+                document.addEventListener('mousedown', () => {
+                    document.body.classList.remove('using-keyboard');
+                });
+            }
+
+            // Print Optimization
+            initPrintOptimization() {
+                window.addEventListener('beforeprint', () => {
+                    // Expand all timeline items for printing
+                    document.querySelectorAll('.timeline-item').forEach(item => {
+                        item.classList.add('expanded');
+                    });
+                });
+            }
+
+            // Initialize scroll effects
+            initScrollEffects() {
+                // Throttled scroll handler
+                let ticking = false;
+                const handleScroll = () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            this.updateScrollProgress();
+                            this.handleNavScroll();
+                            this.updateActiveNavLink();
+                            this.animateOnScroll();
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                };
+
+                window.addEventListener('scroll', handleScroll);
+                window.addEventListener('load', () => {
+                    this.updateScrollProgress();
+                    this.animateOnScroll();
+                });
+            }
+        }
+
+        // Initialize the portfolio when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new Portfolio();
+        });
     </script>
 </body>
 </html>
