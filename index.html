@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mon Portfolio</title>
+  <meta name="description" content="Portfolio – Projets, compétences et contact" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f17; --card:#121828; --muted:#8892b0; --text:#e6edf6; --accent:#7c3aed; --accent-2:#22d3ee;
+      --radius:20px; --shadow:0 10px 30px rgba(0,0,0,.35)
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at 80% -10%, rgba(124,58,237,.25), transparent 60%),
+         radial-gradient(800px 600px at -10% 20%, rgba(34,211,238,.18), transparent 50%), var(--bg); color:var(--text); line-height:1.6}
+    a{color:var(--accent-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;gap:18px;align-items:center;justify-content:space-between;position:sticky;top:0;background:linear-gradient(180deg, rgba(11,15,23,.95), rgba(11,15,23,0));backdrop-filter:saturate(1.1) blur(6px);padding:14px 28px;border-bottom:1px solid #1e2742;z-index:50}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:var(--shadow)}
+    nav a{margin-left:18px;color:var(--muted)}
+    nav a:hover{color:var(--text)}
+    .hero{padding:96px 0 48px}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);color:#d7c7ff;padding:6px 10px;border-radius:999px;font-size:12px}
+    h1{font-size:44px;line-height:1.1;margin:14px 0 10px}
+    .subtitle{color:var(--muted);max-width:720px}
+    .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0f17;font-weight:700;box-shadow:var(--shadow)}
+    .btn.alt{background:transparent;border:1px solid #23304f;color:var(--text)}
+
+    section{padding:52px 0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{grid-column:span 12;background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));border:1px solid #1e2742;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    @media(min-width:800px){.card.sm-6{grid-column:span 6}.card.sm-4{grid-column:span 4}.hero{padding-top:120px}}
+
+    .kpis{display:flex;gap:18px;flex-wrap:wrap}
+    .kpi{flex:1 1 180px;background:#0f1524;border:1px solid #1e2742;border-radius:16px;padding:16px}
+    .kpi strong{font-size:22px}
+
+    .project{display:flex;flex-direction:column;gap:12px}
+    .project h3{margin:0}
+    .project .meta{color:var(--muted);font-size:14px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:4px 8px;border:1px solid #273356;border-radius:999px;color:#c3cee0}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .pill{padding:10px 12px;border:1px solid #273356;border-radius:999px;background:#0f1524;color:#c3cee0}
+
+    .contact form{display:grid;gap:12px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #273356;background:#0f1524;color:#dce7fb}
+    textarea{min-height:120px}
+
+    footer{padding:28px 0;color:#7f8cab;border-top:1px solid #1e2742}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <strong>Mon Portfolio</strong>
+    </div>
+    <nav>
+      <a href="#projets">Projets</a>
+      <a href="#skills">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Disponible pour alternance / mission</span>
+      <h1>Salut, je suis <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">Votre Nom</span> — Développeur &amp; créateur de produits.</h1>
+      <p class="subtitle">Je conçois et développe des applications web modernes, du backend au frontend. Ici, vous trouverez mes projets, mes compétences et comment me contacter.</p>
+      <div class="cta">
+        <a class="btn" href="#projets">Voir mes projets</a>
+        <a class="btn alt" href="CV.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+      </div>
+    </section>
+
+    <section id="projets">
+      <h2>Projets récents</h2>
+      <div class="grid">
+        <article class="card sm-6 project">
+          <h3>Nom du projet #1</h3>
+          <p class="meta">2025 · Rôle: Full‑stack · <a href="#">Code</a> · <a href="#">Démo</a></p>
+          <p>Brève description du projet, des objectifs et de l'impact. Explique la stack et ce qui rend ce projet intéressant.</p>
+          <div class="tags">
+            <span class="tag">Node.js</span><span class="tag">React</span><span class="tag">MongoDB</span>
+          </div>
+        </article>
+        <article class="card sm-6 project">
+          <h3>Nom du projet #2</h3>
+          <p class="meta">2025 · Rôle: Backend · <a href="#">Code</a> · <a href="#">Démo</a></p>
+          <p>Brève description du projet, des objectifs et de l'impact. Explique la stack et ce qui rend ce projet intéressant.</p>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span>
+          </div>
+        </article>
+        <article class="card sm-4 project">
+          <h3>Nom du projet #3</h3>
+          <p class="meta">2024 · Rôle: Frontend · <a href="#">Code</a> · <a href="#">Démo</a></p>
+          <p>Brève description. Ajoute des images/GIF de démonstration si besoin.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Vite</span></div>
+        </article>
+        <article class="card sm-4 project">
+          <h3>Nom du projet #4</h3>
+          <p class="meta">2024 · Rôle: Sécu · <a href="#">Write‑up</a></p>
+          <p>CTF/Root‑Me/TryHackMe: objectifs, techniques, et ce que tu as appris.</p>
+          <div class="tags"><span class="tag">Burp Suite</span><span class="tag">Wireshark</span></div>
+        </article>
+        <article class="card sm-4 project">
+          <h3>Nom du projet #5</h3>
+          <p class="meta">2023 · <a href="#">Code</a></p>
+          <p>Projet plus ancien mais marquant. Résultats et métriques si possible.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Compétences</h2>
+      <div class="card">
+        <div class="skills">
+          <span class="pill">Java / Spring</span>
+          <span class="pill">Node.js / Express</span>
+          <span class="pill">React / Tailwind</span>
+          <span class="pill">MongoDB / PostgreSQL</span>
+          <span class="pill">Docker / CI‑CD</span>
+          <span class="pill">Sécurité (OWASP)</span>
+          <span class="pill">Linux / Bash</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>Envie de collaborer ? Écris‑moi : <a href="mailto:prenom.nom@email.com">prenom.nom@email.com</a> · <a href="https://github.com/votre‑pseudo" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/votre‑profil" target="_blank" rel="noopener">LinkedIn</a></p>
+        <!-- Formulaire statique (Netlify Forms / Formspree possible) -->
+        <form name="contact" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="contact">
+          <input name="name" placeholder="Votre nom" required>
+          <input name="email" type="email" placeholder="Votre email" required>
+          <textarea name="message" placeholder="Votre message..."></textarea>
+          <button class="btn" type="submit">Envoyer</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>© <span id="y"></span> · Fait avec ❤️ et GitHub Pages</div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
